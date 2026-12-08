@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/nepal-open-transit/nepal-open-transit/blob/main/CONTRIBUTING.md
+    about: Privacy rules, data layout, and how to propose routes or stops

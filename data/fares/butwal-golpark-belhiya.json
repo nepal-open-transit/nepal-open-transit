@@ -1,0 +1,48 @@
+{
+  "fare_matrix_id": "fare-butwal-golpark-belhiya-v1",
+  "corridor_id": "butwal-golpark-belhiya",
+  "currency": "NPR",
+  "effective_date": "2025-01-01",
+  "sample": true,
+  "source": "Community-maintained illustrative fares for open dataset seed; not transcribed from any private tariff database. Replace with sourced official notice when available.",
+  "discount_categories": [
+    {
+      "category_id": "student",
+      "name_en": "Student",
+      "name_ne": "विद्यार्थी",
+      "discount_percent": 25,
+      "notes_en": "Typical concessional category on local routes; verify with operator notice."
+    },
+    {
+      "category_id": "senior",
+      "name_en": "Senior citizen",
+      "name_ne": "ज्येष्ठ नागरिक",
+      "discount_percent": 30
+    },
+    {
+      "category_id": "disability",
+      "name_en": "Person with disability",
+      "name_ne": "अपाङ्गता भएका व्यक्ति",
+      "discount_percent": 50,
+      "notes_en": "Discount levels vary by operator policy and local regulation."
+    }
+  ],
+  "entries": [
+    { "from_stop_id": "rup-golpark", "to_stop_id": "rup-traffic-chowk", "fare_npr": 25 },
+    { "from_stop_id": "rup-traffic-chowk", "to_stop_id": "rup-butwal-bus-park", "fare_npr": 25 },
+    { "from_stop_id": "rup-butwal-bus-park", "to_stop_id": "rup-chauraha-tilottama", "fare_npr": 35 },
+    { "from_stop_id": "rup-chauraha-tilottama", "to_stop_id": "rup-kalikanagar", "fare_npr": 30 },
+    { "from_stop_id": "rup-kalikanagar", "to_stop_id": "rup-yogikuti", "fare_npr": 40 },
+    { "from_stop_id": "rup-yogikuti", "to_stop_id": "rup-drivertole", "fare_npr": 35 },
+    { "from_stop_id": "rup-drivertole", "to_stop_id": "rup-manigram", "fare_npr": 30 },
+    { "from_stop_id": "rup-manigram", "to_stop_id": "rup-kotihawa", "fare_npr": 30 },
+    { "from_stop_id": "rup-kotihawa", "to_stop_id": "rup-buddha-chowk-bhairahawa", "fare_npr": 35 },
+    { "from_stop_id": "rup-buddha-chowk-bhairahawa", "to_stop_id": "rup-belhiya-sunauli", "fare_npr": 40 },
+    { "from_stop_id": "rup-golpark", "to_stop_id": "rup-butwal-bus-park", "fare_npr": 45 },
+    { "from_stop_id": "rup-golpark", "to_stop_id": "rup-chauraha-tilottama", "fare_npr": 75 },
+    { "from_stop_id": "rup-golpark", "to_stop_id": "rup-buddha-chowk-bhairahawa", "fare_npr": 220 },
+    { "from_stop_id": "rup-golpark", "to_stop_id": "rup-belhiya-sunauli", "fare_npr": 260 },
+    { "from_stop_id": "rup-butwal-bus-park", "to_stop_id": "rup-belhiya-sunauli", "fare_npr": 235 },
+    { "from_stop_id": "rup-chauraha-tilottama", "to_stop_id": "rup-belhiya-sunauli", "fare_npr": 195 }
+  ]
+}

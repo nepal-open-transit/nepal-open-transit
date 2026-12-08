@@ -1,0 +1,76 @@
+name: New route or stop
+description: Propose a public transit stop, route segment, or fare update (no technical skills required)
+title: "[data] "
+labels:
+  - data
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Privacy warning (required)
+
+        **Do not include personal phone numbers, owner names, citizenship or PAN numbers, bank details, private contracts, KYC documents, or payment information.**
+
+        We publish **public metadata only** (stop names, approximate locations, official fares with sources, operator committee names, etc.).
+
+  - type: input
+    id: route_or_corridor
+    attributes:
+      label: Route or corridor name
+      description: e.g. Butwal (Golpark) – Belhiya, or a new corridor name
+    validations:
+      required: true
+
+  - type: input
+    id: stop_name_en
+    attributes:
+      label: Stop name (English)
+    validations:
+      required: true
+
+  - type: input
+    id: stop_name_ne
+    attributes:
+      label: Stop name (Nepali / Devanagari)
+      description: Please type in Unicode Devanagari if possible
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: Location / map link
+      description: Google Maps, OpenStreetMap, or plus-code link; or describe landmark
+    validations:
+      required: true
+
+  - type: input
+    id: landmark
+    attributes:
+      label: Nearby landmark
+    validations:
+      required: false
+
+  - type: input
+    id: municipality
+    attributes:
+      label: Municipality and ward
+      placeholder: e.g. Butwal Sub-Metropolitan City, Ward 8
+    validations:
+      required: true
+
+  - type: textarea
+    id: fares
+    attributes:
+      label: Fares and official source
+      description: Paste fare amounts in NPR and cite the notice, signboard photo URL, or public document. If estimated, say so.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm this issue does not contain personal phone numbers or private personal data
+      required: true

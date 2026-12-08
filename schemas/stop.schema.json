@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-open-transit.org/schemas/stop.schema.json",
+  "title": "TransitStop",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stop_id",
+    "name_en",
+    "name_ne",
+    "lat",
+    "lon",
+    "municipality",
+    "ward",
+    "coordinate_source",
+    "coordinate_accuracy"
+  ],
+  "properties": {
+    "stop_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "name_en": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "name_ne": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "[\\u0900-\\u097F]"
+    },
+    "lat": { "type": "number", "minimum": 26.3, "maximum": 30.5 },
+    "lon": { "type": "number", "minimum": 80.0, "maximum": 88.2 },
+    "landmark_en": { "type": "string", "maxLength": 512 },
+    "landmark_ne": { "type": "string", "maxLength": 512 },
+    "municipality": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "ward": { "type": "integer", "minimum": 1, "maximum": 40 },
+    "district": { "type": "string", "maxLength": 128 },
+    "province": { "type": "string", "maxLength": 128 },
+    "coordinate_source": {
+      "type": "string",
+      "enum": ["osm", "community_map_pin", "survey_public", "approximate_highway_offset"]
+    },
+    "coordinate_accuracy": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "approximate"]
+    },
+    "notes_en": { "type": "string", "maxLength": 2000 }
+  }
+}

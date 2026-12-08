@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-open-transit.org/schemas/fare-matrix.schema.json",
+  "title": "FareMatrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fare_matrix_id",
+    "corridor_id",
+    "currency",
+    "effective_date",
+    "source",
+    "entries",
+    "discount_categories"
+  ],
+  "properties": {
+    "fare_matrix_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "corridor_id": { "type": "string" },
+    "operator_id": { "type": "string" },
+    "currency": { "type": "string", "const": "NPR" },
+    "effective_date": { "type": "string", "format": "date" },
+    "source": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "sample": { "type": "boolean" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from_stop_id", "to_stop_id", "fare_npr"],
+        "properties": {
+          "from_stop_id": { "type": "string" },
+          "to_stop_id": { "type": "string" },
+          "fare_npr": { "type": "number", "minimum": 0 },
+          "sample": { "type": "boolean" }
+        }
+      }
+    },
+    "discount_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category_id", "name_en", "name_ne", "discount_percent"],
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "enum": ["student", "senior", "disability", "child", "other"]
+          },
+          "name_en": { "type": "string", "minLength": 1 },
+          "name_ne": { "type": "string", "pattern": "[\\u0900-\\u097F]" },
+          "discount_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+          "notes_en": { "type": "string", "maxLength": 512 }
+        }
+      }
+    }
+  }
+}

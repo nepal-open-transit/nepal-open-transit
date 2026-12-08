@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-open-transit.org/schemas/corridor.schema.json",
+  "title": "TransitCorridor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corridor_id",
+    "name_en",
+    "name_ne",
+    "district",
+    "province",
+    "stops",
+    "operators",
+    "operating_hours"
+  ],
+  "properties": {
+    "corridor_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "name_en": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "name_ne": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "[\\u0900-\\u097F]"
+    },
+    "district": { "type": "string", "minLength": 1 },
+    "province": { "type": "string", "minLength": 1 },
+    "highway_ref": { "type": "string", "maxLength": 64 },
+    "stops": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stop_id", "sequence", "cumulative_distance_km"],
+        "properties": {
+          "stop_id": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "cumulative_distance_km": { "type": "number", "minimum": 0 },
+          "duration_from_previous_min": { "type": "number", "minimum": 0 },
+          "duration_to_next_min": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "operators": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "operating_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "days"],
+      "properties": {
+        "start": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "end": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "days": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+          }
+        }
+      }
+    },
+    "headway_min_peak": { "type": "number", "minimum": 0 },
+    "headway_min_off_peak": { "type": "number", "minimum": 0 },
+    "source": { "type": "string", "maxLength": 512 },
+    "notes_en": { "type": "string", "maxLength": 2000 }
+  }
+}
