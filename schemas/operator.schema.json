@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-open-transit.org/schemas/operator.schema.json",
+  "title": "TransitOperator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operator_id", "name_en", "name_ne", "type"],
+  "properties": {
+    "operator_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+      "description": "Stable public identifier for joining downstream records"
+    },
+    "name_en": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "name_ne": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "[\\u0900-\\u097F]"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["regional_bus_samiti", "city_bus", "microbus", "tempo", "other"]
+    },
+    "website_url": { "type": "string", "format": "uri" },
+    "office_area_en": { "type": "string", "maxLength": 512 },
+    "office_area_ne": { "type": "string", "maxLength": 512 },
+    "notes_en": { "type": "string", "maxLength": 2000 },
+    "source": { "type": "string", "maxLength": 512 }
+  }
+}

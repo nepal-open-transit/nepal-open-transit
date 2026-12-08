@@ -1,0 +1,98 @@
+{
+  "corridor_id": "butwal-golpark-belhiya",
+  "name_en": "Butwal (Golpark) – Belhiya (Sunauli border)",
+  "name_ne": "बुटवल (गोलपार्क) – बेलहिया (सुनौली सीमा)",
+  "district": "Rupandehi",
+  "province": "Lumbini Province",
+  "highway_ref": "Siddhartha Highway (approx.)",
+  "stops": [
+    {
+      "stop_id": "rup-golpark",
+      "sequence": 1,
+      "cumulative_distance_km": 0,
+      "duration_to_next_min": 4
+    },
+    {
+      "stop_id": "rup-traffic-chowk",
+      "sequence": 2,
+      "cumulative_distance_km": 1.2,
+      "duration_from_previous_min": 4,
+      "duration_to_next_min": 5
+    },
+    {
+      "stop_id": "rup-butwal-bus-park",
+      "sequence": 3,
+      "cumulative_distance_km": 2.1,
+      "duration_from_previous_min": 5,
+      "duration_to_next_min": 8
+    },
+    {
+      "stop_id": "rup-chauraha-tilottama",
+      "sequence": 4,
+      "cumulative_distance_km": 5.8,
+      "duration_from_previous_min": 8,
+      "duration_to_next_min": 7
+    },
+    {
+      "stop_id": "rup-kalikanagar",
+      "sequence": 5,
+      "cumulative_distance_km": 9.4,
+      "duration_from_previous_min": 7,
+      "duration_to_next_min": 9
+    },
+    {
+      "stop_id": "rup-yogikuti",
+      "sequence": 6,
+      "cumulative_distance_km": 14.2,
+      "duration_from_previous_min": 9,
+      "duration_to_next_min": 8
+    },
+    {
+      "stop_id": "rup-drivertole",
+      "sequence": 7,
+      "cumulative_distance_km": 19.5,
+      "duration_from_previous_min": 8,
+      "duration_to_next_min": 7
+    },
+    {
+      "stop_id": "rup-manigram",
+      "sequence": 8,
+      "cumulative_distance_km": 23.8,
+      "duration_from_previous_min": 7,
+      "duration_to_next_min": 6
+    },
+    {
+      "stop_id": "rup-kotihawa",
+      "sequence": 9,
+      "cumulative_distance_km": 27.6,
+      "duration_from_previous_min": 6,
+      "duration_to_next_min": 7
+    },
+    {
+      "stop_id": "rup-buddha-chowk-bhairahawa",
+      "sequence": 10,
+      "cumulative_distance_km": 31.5,
+      "duration_from_previous_min": 7,
+      "duration_to_next_min": 12
+    },
+    {
+      "stop_id": "rup-belhiya-sunauli",
+      "sequence": 11,
+      "cumulative_distance_km": 37.2,
+      "duration_from_previous_min": 12
+    }
+  ],
+  "operators": [
+    "rupandehi-bhairahawa-bus-samiti",
+    "tilottama-green-line-ebus"
+  ],
+  "operating_hours": {
+    "start": "05:30",
+    "end": "20:30",
+    "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+  },
+  "headway_min_peak": 10,
+  "headway_min_off_peak": 20,
+  "source": "Community estimate of corridor timing and distance along Siddhartha Highway; headways illustrative",
+  "notes_en": "Southbound sequence Golpark → Belhiya. Reverse direction uses the same stop IDs in opposite order."
+}

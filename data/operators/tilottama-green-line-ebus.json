@@ -1,0 +1,10 @@
+{
+  "operator_id": "tilottama-green-line-ebus",
+  "name_en": "Tilottama Green Line Electric Bus",
+  "name_ne": "तिलोत्तमा ग्रीन लाइन विद्युतीय बस",
+  "type": "city_bus",
+  "office_area_en": "Tilottama Municipality, Rupandehi (electric city bus service area)",
+  "office_area_ne": "तिलोत्तमा नगरपालिका, रुपन्देही (विद्युतीय शहरी बस सेवा क्षेत्र)",
+  "notes_en": "Illustrative local electric/city bus operator metadata for open dataset seed; fares marked sample where not from an official notice.",
+  "source": "Community-maintained public metadata; operator naming aligned with local reporting on electric bus pilots in Lumbini corridor (no proprietary data)"
+}
